@@ -1,0 +1,67 @@
+{
+  "calculateEfficiencies": true,
+  "calculateIdealYield": false,
+  "includeHysteresisEffect": false,
+  "includeTurbineManagement": false,
+  "turbineFlowAndPerformanceMatrixOutputSettings": {},
+  "numberOfDirectionSectorsForWakeCalculation": 180,
+  "maximumWindSpeedForEvaluation_m_per_s": 0.0,
+  "extrapolationAmbientTurbulence": "ModelDefault",
+  "wakeModel": {
+    "wakeModelType": "CFDML",
+    "eddyViscosity": {
+      "useLargeWindFarmModel": false,
+      "largeWindFarmCorrectionParameters": {
+        "baseRoughnessZ01": 0.0002,
+        "increasedRoughnessZ02": 0.0192,
+        "geometricWidthDiameters": 1.0,
+        "recoveryStartDiameters": 120.0,
+        "fiftyPercentRecoveryDiameters": 40.0
+      },
+      "useCloselySpacedTurbinesWakeModification": false,
+      "wakeProfileIntegrationMethod": "Analytical"
+    },
+    "modifiedPark": {
+      "useLargeWindFarmModel": true,
+      "largeWindFarmCorrectionParameters": {
+        "baseRoughnessZ01": 0.0002,
+        "increasedRoughnessZ02": 0.0192,
+        "geometricWidthDiameters": 1.0,
+        "recoveryStartDiameters": 120.0,
+        "fiftyPercentRecoveryDiameters": 40.0
+      }
+    },
+    "turbOPark": {
+      "wakeExpansion": 0.04
+    },
+    "cfdml": {
+      "gnnVersion": "2.6.0",
+      "extrapolationModel": "eddyViscosity"
+    },
+    "noWakeModel": {
+      "useLargeWindFarmModel": false,
+      "largeWindFarmCorrectionParameters": {
+        "baseRoughnessZ01": 0.0002,
+        "increasedRoughnessZ02": 0.0192,
+        "geometricWidthDiameters": 1.0,
+        "recoveryStartDiameters": 120.0,
+        "fiftyPercentRecoveryDiameters": 40.0
+      }
+    }
+  },
+  "blockageModel": {
+    "blockageModelType": "CFDML",
+    "beet": {
+      "significantAtmosphericStability": false,
+      "inclusionOfNeighborsBufferZoneInMeters": 1000.0,
+      "blockageCorrectionApplicationMethod": "OnEnergy"
+    },
+    "cfdml": {
+      "cfdmlSettings": {
+        "gnnVersion": "2.6.0"
+      },
+      "includeIntermediateResults": false,
+      "blockageCorrectionApplicationMethod": "OnWindSpeed"
+    }
+  }
+}

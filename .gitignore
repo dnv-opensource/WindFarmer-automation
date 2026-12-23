@@ -109,3 +109,7 @@ venv.bak/
 # ERA5
 era5_time_series/
 *preset_atmospheric_conditions.json
+
+# OpenWind converter
+**/OpenWindConverter/**/example_openwind*.json
+**/OpenWindConverter/**/wfer_input_*.json
